@@ -1,0 +1,30 @@
+/*
+ * File:   main.c
+ * Author: Brutus
+ *
+ * Created on 13 marca 2026, 07:21
+ */
+  #include "main.h"
+
+void Blink()
+{
+    MCUCR = 1<<PUD;
+     PORTB = 1<<0; // port B3, ATtiny13a pin 2
+      _delay_ms(500);
+      PORTB = 0X0;
+      _delay_ms(250);
+}
+
+  int main(void)
+  {
+      PORTB = 1<<1;
+      ports();
+      while(1)
+      {
+          PORTB |= (1 << PB0);
+           _delay_ms(2000);
+           
+           PORTB &= ~(1 << PB0);
+           _delay_ms(2000);
+      }
+  }
